@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Rental System Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .signup-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+        .signup-container h2 {
+            text-align: center;
+            color: #333;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .message {
+            text-align: center;
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Bike Rental System - Sign Up</h2>
+    <form id="" action="mainpage.html" >
+        <input type="text" id="username" class="input-field" placeholder="Username" required>
+        <input type="email" id="email" class="input-field" placeholder="Email" required>
+        <input type="password" id="password" class="input-field" placeholder="Password" required>
+        <input type="password" id="confirmPassword" class="input-field" placeholder="Confirm Password" required>
+        <input type="text" id="drivingLicense" class="input-field" placeholder="Driving License Number" required>
+        <input type="date" id="dob" class="input-field" placeholder="Date of Birth" required>
+        <input type="tel" id="phone" class="input-field" placeholder="Phone Number" required>
+        
+        <select id="bikeType" class="input-field" required>
+            <option value="">Select Bike Type</option>
+            <option value="sports">Sports Bike</option>
+            <option value="cruiser">Cruiser</option>
+            <option value="electric">Electric Bike</option>
+            <option value="touring">Touring Bike</option>
+        </select>
+        
+        
+        <textarea id="address" class="input-field" placeholder="Address" required></textarea>
+        <input type="tel" id="emergencyContact" class="input-field" placeholder="Emergency Contact" required>
+        
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <div id="errorMessage" class="message" style="display: none;">
+        All fields are required, and passwords must match.
+    </div>
+</div>
+
+<script>
+    function validateSignUp(event) {
+        event.preventDefault();  // Prevent form submission
+
+        // Get the values of the input fields
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const drivingLicense = document.getElementById('drivingLicense').value;
+        const dob = document.getElementById('dob').value;
+        const phone = document.getElementById('phone').value;
+        const bikeType = document.getElementById('bikeType').value;
+        const rentalFrom = document.getElementById('rentalFrom').value;
+        const rentalTo = document.getElementById('rentalTo').value;
+        const address = document.getElementById('address').value;
+        const emergencyContact = document.getElementById('emergencyContact').value;
+
+        // Simple client-side validation
+        if (!username || !email || !password || !confirmPassword || !drivingLicense || !dob || !phone || !bikeType || !rentalFrom || !rentalTo || !address || !emergencyContact) {
+            document.getElementById('errorMessage').innerText = 'All fields are required.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        if (password !== confirmPassword) {
+            document.getElementById('errorMessage').innerText = 'Passwords must match.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        // Additional validation (e.g., phone number format, driving license)
+        if (!/^\d{10}$/.test(phone)) {
+            document.getElementById('errorMessage').innerText = 'Phone number must be 10 digits.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        if (!/^\d{10}$/.test(emergencyContact)) {
+            document.getElementById('errorMessage').innerText = 'Emergency contact must be 10 digits.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        // If validation passes, show success message (for demo)
+        alert('Sign Up Successful!');
+        document.getElementById('signupForm').reset();
+        document.getElementById('errorMessage').style.display = 'none';
+
+        // In a real-world scenario, you would submit the data to the server here
+        return true;
+    }
+</script>
+
+</body>
+</html>

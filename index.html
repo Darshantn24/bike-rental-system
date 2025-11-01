@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .auth-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+        .auth-container h2 {
+            color: #333;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .forgot-password {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .forgot-password a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        .auth-options {
+            margin: 20px 0;
+        }
+        .auth-options a {
+            color: #007BFF;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .auth-options a:hover {
+            text-decoration: underline;
+        }
+        .message {
+            text-align: center;
+            color: red;
+            font-size: 14px;
+        }
+        .success-message {
+            text-align: center;
+            color: green;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container" id="authContainer">
+    <h2>Welcome</h2>
+    <div class="auth-options">
+        <a href="#" onclick="showLoginForm()">Login</a> | <a href="#" onclick="showSignUpForm()">Sign Up</a>
+    </div>
+
+    <div id="loginFormContainer">
+        <form id="loginForm" onsubmit="return validateLogin(event)">
+            <input type="text" id="username" class="input-field" placeholder="Username" required>
+            <input type="password" id="password" class="input-field" placeholder="Password" required>
+            <button type="submit" class="btn">Log In</button>
+        </form>
+        <div class="forgot-password">
+            <a href="#">Forgot Password?</a>
+        </div>
+        <div id="loginSuccessMessage" class="success-message" style="display: none;">
+            Login Successful!
+        </div>
+    </div>
+
+    <div id="signUpFormContainer" style="display: none;">
+        <form id="signUpForm" action="mainpage.html">
+            <input type="text" id="signUpUsername" class="input-field" placeholder="Username" required>
+            <input type="email" id="signUpEmail" class="input-field" placeholder="Email" required>
+            <input type="password" id="signUpPassword" class="input-field" placeholder="Password" required>
+            <input type="password" id="signUpConfirmPassword" class="input-field" placeholder="Confirm Password" required>
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+        <div id="signUpSuccessMessage" class="success-message" style="display: none;">
+            Sign Up Successful! Please log in.
+        </div>
+    </div>
+
+    <div id="errorMessage" class="message" style="display: none;">
+        All fields are required, and passwords must match.
+    </div>
+</div>
+
+<script>
+    function signup(){
+        window.location.href="mainpage.html"
+    }
+    function showLoginForm() {
+        document.getElementById('loginFormContainer').style.display = 'block';
+        document.getElementById('signUpFormContainer').style.display = 'none';
+
+    }
+
+    function showSignUpForm() {
+        document.getElementById('signUpFormContainer').style.display = 'block';
+        document.getElementById('loginFormContainer').style.display = 'none';
+        
+    }
+
+    function validateLogin(event) {
+        event.preventDefault();  
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        const correctUsername = 'darshan';
+        const correctPassword = 'darsh';
+
+        if (username === correctUsername && password === correctPassword) {
+            document.getElementById('loginSuccessMessage').style.display = 'block';
+            document.getElementById('loginForm').reset();
+            setTimeout(function() {
+                document.getElementById('loginSuccessMessage').style.display = 'none';
+            }, 3000); 
+            window.location.href = 'mainpage.html';
+        } else {
+            alert('Invalid username or password');
+        }
+    }
+
+    function validateSignUp(event) {
+        event.preventDefault();  
+
+        const signUpUsername = document.getElementById('signUpUsername').value;
+        const signUpEmail = document.getElementById('signUpEmail').value;
+        const signUpPassword = document.getElementById('signUpPassword').value;
+        const signUpConfirmPassword = document.getElementById('signUpConfirmPassword').value;
+
+        if (!signUpUsername || !signUpEmail || !signUpPassword || !signUpConfirmPassword) {
+            document.getElementById('errorMessage').innerText = 'All fields are required.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        if (signUpPassword !== signUpConfirmPassword) {
+            document.getElementById('errorMessage').innerText = 'Passwords must match.';
+            document.getElementById('errorMessage').style.display = 'block';
+            return false;
+        }
+
+        document.getElementById('signUpSuccessMessage').style.display = 'block';
+        document.getElementById('signUpForm').reset();
+        document.getElementById('errorMessage').style.display = 'none';
+        
+
+        setTimeout(function() {
+            document.getElementById('signUpSuccessMessage').style.display = 'none';
+            showLoginForm(); 
+        }, 3000); 
+    }
+</script>
+
+</body>
+</html>

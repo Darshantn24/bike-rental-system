@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Renting Services</title>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script> <!-- QR Code library -->
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container1 {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+        }
+
+        label {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+            text-align: left;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        .rent-form {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .bill {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .bill-content {
+            margin-bottom: 1rem;
+        }
+        .rent-form{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bike Renting Services</h1>
+    </header>
+    <main>
+        <section class="rent-form">
+            <h2>Rent a Bike</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone" required>
+            
+            <label for="days">Number of Days:</label>
+            <input type="number" id="days" name="days" required>
+            <section>
+                <div class="container1">
+                    <h1>Generate UPI QR Code</h1>
+                    <form id="payment-form">
+                        <button type="submit" >Generate UPI QR Code</button>
+                    </form>
+    
+                    <h3>UPI Payment QR Code</h3>
+                    <div id="qrcode"></div> 
+    
+                    <div class="note">
+                        <p>Scan the QR code using any UPI-supported app like Google Pay, PhonePe, or Paytm to complete the payment.</p>
+                    </div>
+    
+                    <div class="footer">
+                        <p>&copy; 2024 Your Company</p>
+                    </div>
+                </div>
+            </section>
+            <button type="button" onclick="generateBill()">Generate Bill</button>
+
+        </section>
+        <section id="bill" class="bill">
+            <h2>Rental Bill</h2>
+            <div id="bill-content"></div>
+            <button onclick="printBill()">Print Bill</button>
+            <button onclick="downloadBill()">Download Bill</button>
+        </section>
+    </main>
+    <footer>
+        <p>© 2024 Bike Renting Services</p>
+    </footer>
+
+    <script>
+        var upiId = "6362351716@ibl";
+        var amount =localStorage.getItem('amount', amount);
+        ;  
+
+        function generateBill() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const days = document.getElementById('days').value;
+           
+              const total = amount* days;
+
+            if (!name || !phone || !days) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            const billContent = `
+                <h3>Bike Renting Services</h3>
+                <p>Name: ${name}</p>
+                <p>Phone Number: ${phone}</p>
+                <p>Number of Days: ${days}</p>
+                <p>Total Amount: NPR ${total}</p>
+            `;
+
+            document.getElementById('bill-content').innerHTML = billContent;
+        }
+
+        function printBill() {
+            const printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head><title>Print Bill</title>');
+            printWindow.document.write('</head><body >');
+            printWindow.document.write(document.getElementById('bill-content').innerHTML);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+
+        function downloadBill() {
+            const billContent = document.getElementById('bill-content').innerHTML;
+            const blob = new Blob([billContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bike_rental_bill.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        document.getElementById("payment-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+
+        
+            if (upiId && amount) {
+                const days = document.getElementById('days').value;
+                var newtotal=days*amount;
+                
+                var upiURL = `upi://pay?pa=${upiId}&pn=MerchantName&mc=1234&tid=001&tr=${Date.now()}&tn=Payment+for+order&am=${newtotal}&cu=INR`;
+
+                document.getElementById("qrcode").innerHTML = "";
+
+                var qrcode = new QRCode(document.getElementById("qrcode"), {
+                    text: upiURL, 
+                    width: 256,
+                    height: 256,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } else {
+                alert("Please enter a valid UPI ID.");
+            }}
+        );
+    </script>
+<script>
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

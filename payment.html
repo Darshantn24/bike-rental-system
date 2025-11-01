@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic UPI QR Code Payment</title>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script> <!-- QR Code library -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container1 {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+       #qrcode{
+            display: flex;
+            
+            justify-content: center;
+        }
+        label {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+            text-align: left;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #555;
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #qrcode {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .note {
+            font-size: 14px;
+            color: #888;
+            margin-top: 10px;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container1">
+        <h1>Generate UPI QR Code</h1>
+        <form id="payment-form">
+            
+            <button type="submit">Generate UPI QR Code</button>
+        </form>
+
+        <h3>UPI Payment QR Code</h3>
+        <div id="qrcode"></div> <!-- QR code will be shown here -->
+
+        <div class="note">
+            <p>Scan the QR code using any UPI-supported app like Google Pay, PhonePe, or Paytm to complete the payment.</p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Your Company</p>
+        </div>
+    </div>
+
+    <script>
+        // Function to generate UPI payment URL and QR code
+        document.getElementById("payment-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            var amount =localStorage.getItem('amount')
+            var upiId = "6362351716@ibl"; // Get UPI ID
+
+            // Check if UPI ID is provided
+            if (upiId) {
+                var upiURL = `upi://pay?pa=${upiId}&pn=MerchantName&mc=1234&tid=001&tr=${Date.now()}&tn=Payment+for+order&am=${amount}&cu=INR`;
+
+                // Clear previous QR code
+                document.getElementById("qrcode").innerHTML = "";
+
+                // Generate the QR code for the UPI URL
+                var qrcode = new QRCode(document.getElementById("qrcode"), {
+                    text: upiURL, // UPI payment link
+                    width: 256,
+                    height: 256,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+
+            } else {
+                alert("Please enter a valid UPI ID.");
+            }
+        });
+       
+      
+
+    </script>
+</body>
+</html>
